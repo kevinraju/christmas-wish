@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, My Love 🌷🍫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #1d1114;
+      --bg-card: #2c181d;
+      --cream: #fff7f2;
+      --blush: #f7b6c8;
+      --rose: #d96b8a;
+      --gold: #e6be7a;
+      --choco: #4a2722;
+      --ink: #2b1619;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #3b1c24 0%, var(--bg-dark) 62%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-cursive { font-family: "Great Vibes", cursive; }
+    .font-serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+    /* Twinkling lights */
+    .lights {
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(230, 190, 122, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(29, 17, 20, 0.85);
+      backdrop-filter: blur(8px);
+    }
+    .bulb {
+      width: 11px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: twinkle 2.2s infinite ease-in-out;
+    }
+    .bulb:nth-child(2n) { background: var(--blush); box-shadow: 0 0 12px var(--blush); animation-delay: 0.6s; }
+    .bulb:nth-child(3n) { background: #9be7c4; box-shadow: 0 0 12px #9be7c4; animation-delay: 1.2s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Snow */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 247, 242, 0.75);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 90px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero { text-align: center; margin-bottom: 52px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 190, 122, 0.45);
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      color: var(--blush);
+      line-height: 1.05;
+      text-shadow: 0 6px 28px rgba(217, 107, 138, 0.35);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 247, 242, 0.86);
+      margin-top: 10px;
+    }
+
+    /* Envelope */
+    .envelope-box {
+      max-width: 560px;
+      margin: 0 auto 64px;
+      background: linear-gradient(145deg, #3b1e25, var(--bg-card));
+      border: 1px solid rgba(230, 190, 122, 0.4);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .seal-btn {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--rose), #b44767);
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217, 107, 138, 0.4);
+    }
+    .letter {
+      display: none;
+      margin-top: 24px;
+      text-align: left;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 28px;
+      border-radius: 18px;
+      line-height: 1.8;
+      font-size: 1.15rem;
+    }
+    .letter.open { display: block; }
+    .letter [contenteditable="true"] {
+      outline: 1px dashed rgba(180, 71, 103, 0.35);
+      border-radius: 6px;
+      padding: 2px 4px;
+    }
+
+    section { margin-top: 72px; }
+    .section-title { text-align: center; margin-bottom: 28px; }
+    .section-title h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); color: var(--gold); }
+    .section-title p { color: rgba(255, 247, 242, 0.78); margin-top: 6px; }
+
+    /* Chocolates */
+    .choco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+    .choco-card {
+      background: var(--choco);
+      border: 1px solid rgba(230, 190, 122, 0.35);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .choco-card:hover { transform: translateY(-4px); }
+    .choco-note {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--blush);
+      font-size: 1.05rem;
+      min-height: 28px;
+    }
+
+    /* Scrapbook */
+    .scrapbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .polaroid {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 12px 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #ead8d2;
+      display: block;
+    }
+    .sticker {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--blush);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Stitcher */
+    .stitcher {
+      background: var(--bg-card);
+      border: 1px solid rgba(230, 190, 122, 0.38);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .stitch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .btn-secondary {
+      background: rgba(255, 247, 242, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(230, 190, 122, 0.45);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .canvas-wrap {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    canvas {
+      max-width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      background: #fff7f2;
+    }
+
+    /* Flip cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .flip-card {
+      background: #3a1d24;
+      border: 1px solid rgba(247, 182, 200, 0.3);
+      border-radius: 18px;
+      padding: 24px;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Long-Distance Christmas 2026</div>
+      <h1 class="font-cursive">Merry Christmas, Munchkin</h1>
+      <p class="font-serif">Pink tulips, sweet chocolates, and every mile between us leading straight back to you.</p>
+    </header>
+
+    <section class="envelope-box" style="margin-top: 0;">
+      <p class="font-serif" style="font-size: 1.35rem; color: var(--gold);">A Sealed Holiday Letter</p>
+      <p style="margin-top: 8px; color: rgba(255, 247, 242, 0.8);">Tap to break the pink tulip seal. Click inside the letter to edit any line.</p>
+      <button class="seal-btn" id="openLetterBtn" type="button">🌷 Open Love Letter</button>
+
+      <div class="letter font-serif" id="loveLetter">
+        <p contenteditable="true">My dearest Munchkin,</p>
+        <p contenteditable="true" style="margin-top: 12px;">
+          Even across the miles, you are the first thought in my morning and the warmest part of my Christmas.
+          I’m sending you a bouquet of pink tulips that never fade, boxes of chocolate for every cozy night,
+          and all my love until the day we finally celebrate side by side.
+        </p>
+        <p contenteditable="true" style="margin-top: 12px;">Forever yours,<br />Chubs</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2 class="font-cursive">Assorted Chocolates</h2>
+        <p>Tap a piece to unwrap a sweet little note.</p>
+      </div>
+      <div class="choco-grid">
+        <div class="choco-card" data-note="Dark Truffle: For the deep, steady love that carries us through every timezone.">🍫 Dark Truffle</div>
+        <div class="choco-card" data-note="Pink Praline: Sweet, bright, and impossible not to smile about—just like you.">🌷 Pink Praline</div>
+        <div class="choco-card" data-note="Caramel Dome: Warm and comforting, like our late-night calls.">✨ Caramel Dome</div>
+        <div class="choco-card" data-note="Hazelnut Crunch: Counting down the days until I get to share the real box with you.">❤️ Hazelnut Crunch</div>
+      </div>
+      <p class="choco-note font-serif" id="chocoNote"></p>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2 class="font-cursive">Our 2026 Scrapbook Gallery</h2>
+        <p>Loaded from <code>images/</code> — tap any photo to swap a local preview.</p>
+      </div>
+      <div class="scrapbook-grid" id="scrapbookGrid"></div>
+      <input type="file" id="photoSwapInput" accept="image/*" hidden />
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2 class="font-cursive">Together Across the Miles</h2>
+        <p>A stitched keepsake frame using <code>images/me1.jpg</code> and <code>images/her2.jpg</code>.</p>
+      </div>
+      <div class="stitcher">
+        <div class="stitch-controls">
+          <label class="btn-secondary">
+            Choose My Photo <input type="file" id="leftUpload" accept="image/*" hidden />
+          </label>
+          <label class="btn-secondary">
+            Choose Her Photo <input type="file" id="rightUpload" accept="image/*" hidden />
+          </label>
+          <button class="btn-gold" id="downloadStitch" type="button">Download Stitched PNG</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="stitchCanvas" width="920" height="520"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2 class="font-cursive">Little Things I Love</h2>
+        <p>Tap a card to flip the message.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="flip-card font-serif" data-front="1. Your laugh" data-back="It turns an ordinary day into my favourite memory.">1. Your laugh</div>
+        <div class="flip-card font-serif" data-front="2. Your goofiness" data-back="Every silly face you send makes the distance feel smaller.">2. Your goofiness</div>
+        <div class="flip-card font-serif" data-front="3. Your kindness" data-back="You make everyone around you feel seen and cared for.">3. Your kindness</div>
+        <div class="flip-card font-serif" data-front="4. Our future" data-back="Every Christmas from here on out gets better with you.">4. Our future</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Snowflakes
+    const snowEl = document.getElementById("snow");
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = i % 5 === 0 ? "🌷" : "❄";
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.fontSize = (10 + Math.random() * 12) + "px";
+      flake.style.animationDuration = (7 + Math.random() * 9) + "s";
+      flake.style.animationDelay = (-Math.random() * 10) + "s";
+      snowEl.appendChild(flake);
+    }
+
+    // Envelope
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    const loveLetter = document.getElementById("loveLetter");
+    openLetterBtn.addEventListener("click", () => {
+      loveLetter.classList.toggle("open");
+      openLetterBtn.textContent = loveLetter.classList.contains("open")
+        ? "💌 Close Love Letter"
+        : "🌷 Open Love Letter";
+    });
+
+    // Chocolates
+    const chocoNote = document.getElementById("chocoNote");
+    document.querySelectorAll(".choco-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        chocoNote.textContent = card.dataset.note;
+      });
+    });
+
+    // Flip cards
+    document.querySelectorAll(".flip-card").forEach((card) => {
+      let flipped = false;
+      card.addEventListener("click", () => {
+        flipped = !flipped;
+        card.textContent = flipped ? card.dataset.back : card.dataset.front;
+      });
+    });
+
+    // Scrapbook
+    const scrapbookItems = [
+      { src: "images/her4.jpg", caption: "The coolest cowgirl in town 🤠🌷", sticker: "Pink Tulip" },
+      { src: "images/her1.jpg", caption: "Sending you all my kisses 😘", sticker: "Sweet" },
+      { src: "images/her2.jpg", caption: "My favourite Christmas gift 🎄✨", sticker: "Merry" },
+      { src: "images/her3.jpg", caption: "Waking up thinking of you ❤️", sticker: "Love" },
+      { src: "images/me1.jpg", caption: "Peace & love across the miles ✌️", sticker: "Me" },
+      { src: "images/me2.jpg", caption: "Wishing I could walk there with you 🍫", sticker: "Cocoa" },
+      { src: "images/me3.jpg", caption: "Always looking forward to seeing you 🤓", sticker: "Soon" }
+    ];
+
+    const scrapbookGrid = document.getElementById("scrapbookGrid");
+    const photoSwapInput = document.getElementById("photoSwapInput");
+    let activeImgEl = null;
+
+    scrapbookItems.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "polaroid";
+
+      const sticker = document.createElement("span");
+      sticker.className = "sticker";
+      sticker.textContent = item.sticker;
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.caption;
+      img.addEventListener("click", () => {
+        activeImgEl = img;
+        photoSwapInput.click();
+      });
+
+      const caption = document.createElement("p");
+      caption.className = "caption font-serif";
+      caption.textContent = item.caption;
+
+      card.append(sticker, img, caption);
+      scrapbookGrid.appendChild(card);
+    });
+
+    photoSwapInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file && activeImgEl) {
+        activeImgEl.src = URL.createObjectURL(file);
+      }
+      photoSwapInput.value = "";
+    });
+
+    // Stitcher Canvas
+    const canvas = document.getElementById("stitchCanvas");
+    const ctx = canvas.getContext("2d");
+    const leftImg = new Image();
+    const rightImg = new Image();
+    let leftReady = false;
+    let rightReady = false;
+
+    function drawFrame(img, ready, x, y, w, h, label) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = "#e6be7a";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x, y, w, h);
+
+      const pad = 14;
+      const imgH = h - 54;
+      ctx.fillStyle = "#f4e6e2";
+      ctx.fillRect(x + pad, y + pad, w - pad * 2, imgH);
+
+      if (ready && img.complete && img.naturalWidth > 0) {
+        const targetW = w - pad * 2;
+        const scale = Math.max(targetW / img.naturalWidth, imgH / img.naturalHeight);
+        const drawW = img.naturalWidth * scale;
+        const drawH = img.naturalHeight * scale;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x + pad, y + pad, targetW, imgH);
+        ctx.clip();
+        ctx.drawImage(img, x + pad + (targetW - drawW) / 2, y + pad + (imgH - drawH) / 2, drawW, drawH);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#6e474b";
+        ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(label, x + w / 2, y + pad + imgH / 2);
+      }
+
+      ctx.fillStyle = "#2b1619";
+      ctx.font = "italic 22px 'Cormorant Garamond', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x + w / 2, y + h - 14);
+    }
+
+    function renderStitch() {
+      ctx.fillStyle = "#fff7f2";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#5a2433";
+      ctx.font = "42px 'Great Vibes', cursive";
+      ctx.textAlign = "center";
+      ctx.fillText("Together Across the Miles  🌷", canvas.width / 2, 56);
+
+      drawFrame(leftImg, leftReady, 56, 86, 370, 386, "Chubs");
+      drawFrame(rightImg, rightReady, 494, 86, 370, 386, "Munchkin");
+
+      // Golden thread
+      ctx.save();
+      ctx.setLineDash([8, 8]);
+      ctx.strokeStyle = "#d96b8a";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(426, 279);
+      ctx.lineTo(494, 279);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    leftImg.onload = () => { leftReady = true; renderStitch(); };
+    rightImg.onload = () => { rightReady = true; renderStitch(); };
+    leftImg.src = "images/me1.jpg";
+    rightImg.src = "images/her2.jpg";
+    renderStitch();
+
+    document.getElementById("leftUpload").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) leftImg.src = URL.createObjectURL(file);
+    });
+    document.getElementById("rightUpload").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) rightImg.src = URL.createObjectURL(file);
+    });
+    document.getElementById("downloadStitch").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "together-across-the-miles.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
